@@ -1,16 +1,36 @@
 {
-  "title": "Measurement validity of gut microbiome ageing clocks in adult chronic liver disease: early-life-driven accuracy, cross-cohort projection bias, and a pre-projection calibration gate — analysis code",
+  "title": "Gut microbiome ageing clocks fail a measurement-validity audit in liver disease — analysis code",
   "creators": [
-    { "name": "Zhang, Jing" },
-    { "name": "Liang, Man" },
-    { "name": "Cheng, Chuan" },
-    { "name": "Huang, Xiaoya" },
-    { "name": "Zhao, Zhaozhao" },
-    { "name": "Chen, Xiangyu" },
-    { "name": "Wang, Junzhong" }
+    {
+      "name": "Zhang, Jing"
+    },
+    {
+      "name": "Liang, Man"
+    },
+    {
+      "name": "Cheng, Chuan"
+    },
+    {
+      "name": "Huang, Xiaoya"
+    },
+    {
+      "name": "Zhao, Zhaozhao"
+    },
+    {
+      "name": "Chen, Xiangyu"
+    },
+    {
+      "name": "Wang, Junzhong"
+    }
   ],
   "description": "Python/R/shell code for the re-analysis of 14,898 public gut metagenomes from 74 studies: age-stratified clock evaluation, six-implementation validation, leave-one-study-out projection with a calibration gate, and healthy-manifold deviation analysis. Companion code for the manuscript submitted to npj Aging (2026).",
   "license": "MIT",
-  "keywords": ["microbiome", "ageing clock", "chronic liver disease", "metagenomics", "measurement validity"],
+  "keywords": [
+    "microbiome",
+    "ageing clock",
+    "chronic liver disease",
+    "metagenomics",
+    "measurement validity"
+  ],
   "access_right": "open"
 }

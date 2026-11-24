@@ -1,9 +1,7 @@
 # microbiome-clock-transportability
 
-Analysis code for the manuscript *"Measurement validity of gut microbiome ageing
-clocks in adult chronic liver disease: early-life-driven accuracy, cross-cohort
-projection bias, and a pre-projection calibration gate"* (submitted to
-**npj Aging**).
+Analysis code for the manuscript *"Gut microbiome ageing clocks fail a measurement-validity audit in liver disease"*
+(submitted to **npj Aging**).
 
 The study asks whether published gut-microbiome "ageing clocks" (microbiome
 biological age gap, mBAG) can be used as outcome measures in adult chronic liver
@@ -197,10 +195,9 @@ the figure scripts requires the analysis steps above to be run first.
 If you use this code, please cite the manuscript and the archived release:
 
 ```
-Zhang J, Liang M, Cheng C, Huang X, Zhao Z, Chen X, Wang J. Measurement
-validity of gut microbiome ageing clocks in adult chronic liver disease:
-early-life-driven accuracy, cross-cohort projection bias, and a
-pre-projection calibration gate. npj Aging (submitted).
+Zhang J, Liang M, Cheng C, Huang X, Zhao Z, Chen X, Wang J. Gut microbiome
+ageing clocks fail a measurement-validity audit in liver disease. npj Aging
+(submitted).
 Code: https://doi.org/10.5281/zenodo.24136707
 ```
 
