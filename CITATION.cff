@@ -10,13 +10,24 @@ date-released: "2026-11-10"
 license: MIT
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.<XXXXXXX>"
-    description: "Archived release (fill in after the Zenodo deposit)"
+    value: "10.5281/zenodo.24136707"
+    description: "Archived release v1.0.0 on Zenodo (concept DOI 10.5281/zenodo.24136706)"
 references:
   - type: generic
     title: "curatedMetagenomicData"
     doi: "10.18129/B9.bioc.curatedMetagenomicData"
 authors:
-  - family-names: "<Family>"
-    given-names: "<Given>"
-    affiliation: "<Institution>"
+  - family-names: "Zhang"
+    given-names: "Jing"
+  - family-names: "Liang"
+    given-names: "Man"
+  - family-names: "Cheng"
+    given-names: "Chuan"
+  - family-names: "Huang"
+    given-names: "Xiaoya"
+  - family-names: "Zhao"
+    given-names: "Zhaozhao"
+  - family-names: "Chen"
+    given-names: "Xiangyu"
+  - family-names: "Wang"
+    given-names: "Junzhong"

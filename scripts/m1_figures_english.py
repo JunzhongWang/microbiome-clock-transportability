@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""English versions of M1 main figures (submission-ready, Microbiome/BMC).
+"""English versions of M1 main figures (submission-ready, npj Aging / Nature Portfolio).
 
 Reads the same result CSVs as the Chinese versions and regenerates:
   en_fig1_age_stratified.png   (Fig. 1 in the manuscript)
@@ -22,7 +22,13 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
 warnings.filterwarnings("ignore")
-plt.rcParams["font.family"] = "DejaVu Sans"
+# Nature Portfolio artwork requirements: sans-serif (Arial/Helvetica preferred),
+# fonts embedded as TrueType (Type 42) - matplotlib's default PDF Type 3 is not
+# accepted. Keep a fallback chain so the script also runs on machines without Arial.
+plt.rcParams["font.family"] = "sans-serif"
+plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"]
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
 plt.rcParams["axes.unicode_minus"] = False
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -74,6 +80,7 @@ ax.grid(axis="x", color="#ececec", lw=0.6)
 ax.set_axisbelow(True)
 plt.tight_layout()
 plt.savefig(os.path.join(OUT, "en_fig1_age_stratified.png"), bbox_inches="tight")
+plt.savefig(os.path.join(OUT, "en_fig1_age_stratified.pdf"), bbox_inches="tight")
 plt.close()
 print("en_fig1 ok")
 
@@ -120,6 +127,7 @@ ax.set_axisbelow(True)
 
 plt.tight_layout()
 plt.savefig(os.path.join(OUT, "en_fig2_bias_and_gate.png"), bbox_inches="tight")
+plt.savefig(os.path.join(OUT, "en_fig2_bias_and_gate.pdf"), bbox_inches="tight")
 plt.close()
 print("en_fig2 ok")
 
@@ -137,6 +145,7 @@ ax.legend(fontsize=8, frameon=False)
 ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout()
 plt.savefig(os.path.join(OUT, "en_fig3_rage_distribution.png"), bbox_inches="tight")
+plt.savefig(os.path.join(OUT, "en_fig3_rage_distribution.pdf"), bbox_inches="tight")
 plt.close()
 print("en_fig3 ok")
 
@@ -224,5 +233,6 @@ ax.set_axisbelow(True)
 
 plt.tight_layout()
 plt.savefig(os.path.join(OUT, "en_fig4_deviation.png"), bbox_inches="tight")
+plt.savefig(os.path.join(OUT, "en_fig4_deviation.pdf"), bbox_inches="tight")
 plt.close()
 print("en_fig4 ok")

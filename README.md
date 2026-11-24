@@ -3,7 +3,7 @@
 Analysis code for the manuscript *"Measurement validity of gut microbiome ageing
 clocks in adult chronic liver disease: early-life-driven accuracy, cross-cohort
 projection bias, and a pre-projection calibration gate"* (submitted to
-**Microbiome**).
+**npj Aging**).
 
 The study asks whether published gut-microbiome "ageing clocks" (microbiome
 biological age gap, mBAG) can be used as outcome measures in adult chronic liver
@@ -23,8 +23,8 @@ mBAG can be computed.
 | Field | Value |
 |---|---|
 | Project name | microbiome-clock-transportability |
-| Project home page | https://github.com/`<account>`/microbiome-clock-transportability |
-| Archived version | https://doi.org/10.5281/zenodo.`<XXXXXXX>` (v1.0.0) |
+| Project home page | https://github.com/JunzhongWang/microbiome-clock-transportability |
+| Archived version | https://doi.org/10.5281/zenodo.24136707 (v1.0.0; concept DOI 10.5281/zenodo.24136706) |
 | Operating system | Platform independent (tested on macOS 15 arm64, Linux x86_64) |
 | Programming language | Python 3.13 (all analyses); R 4.1 (data export only) |
 | Other requirements | numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, scipy 1.18.1 |
@@ -87,12 +87,12 @@ except the bootstrap CIs, which use 400 resamples with the same seed.
 
 | # | Command | Output | Manuscript item |
 |---|---|---|---|
-| 1 | `python scripts/m1_cohort_survey.py` | `results/m1_metaphlan/cohort_survey.csv`, `intracohort_clock.csv` | Additional file 1, Results "Within-cohort self-trained clocks" |
+| 1 | `python scripts/m1_cohort_survey.py` | `results/m1_metaphlan/cohort_survey.csv`, `intracohort_clock.csv` | Supplementary Table S1, Results "Within-cohort self-trained clocks" |
 | 2 | `python scripts/m1_age_stratified_clock.py` | `age_stratified_clock.csv`, `clock_transportability.csv` | Figure 1, Table 1–2 |
-| 3 | `python scripts/m1_multiclock_run.py EN,GBM` then `RF cv`, `RF loso`, `DNN`, `SVR`, `RFg` | `results/m1_multiclock/part_*.csv` | Figure 2, Additional files 2–4 |
+| 3 | `python scripts/m1_multiclock_run.py EN,GBM` then `RF cv`, `RF loso`, `DNN`, `SVR`, `RFg` | `results/m1_multiclock/part_*.csv` | Figure 2, Supplementary Tables S2–S4 |
 | 4 | `python scripts/m1_multiclock_merge.py` | `band_performance.csv`, `loso_projection.csv`, `summary.csv`, `interclock_concordance.csv` | Tables 2–3, Figure 3 |
-| 5 | `python scripts/m1_deviation_metric.py` | `deviation_per_sample.csv`, `deviation_scores.csv` | Figure 5, Table 4, Additional file 5 |
-| 6 | `python scripts/m1_export_additional_files.py` | `results/additional_files/` | Additional files 1–7 |
+| 5 | `python scripts/m1_deviation_metric.py` | `deviation_per_sample.csv`, `deviation_scores.csv` | Figure 5, Table 4, Supplementary Table S5 |
+| 6 | `python scripts/m1_export_additional_files.py` | `results/additional_files/` | Supplementary Tables S1–S6 and Figure S1 |
 | 7 | `python scripts/m1_figures_english.py`, `m1_multiclock_figures.py` | `en_fig1–4.png/pdf`, `fig2_multiclock.*`, `figS1_concordance.pdf` | Figures 1–5, Figure S1 |
 
 Step 3 is the only expensive one: about 40–60 min per implementation on 8 cores
@@ -114,11 +114,61 @@ scripts/
   m1_multiclock_run.py           batched runner (one implementation per call)
   m1_multiclock_merge.py         merge parts, bootstrap CIs, summary tables
   m1_deviation_metric.py         healthy-manifold deviation D
-  m1_export_additional_files.py  Additional files 1-7
+  m1_export_additional_files.py  Supplementary Tables S1-S6 and Figure S1
+                                 (files are named Additional_file_1-7)
   m1_figures_english.py          Figures 1-4 (English labels)
   m1_multiclock_figures.py       Figure 2 panels, Figure S1
 additional_files/                the seven supplementary files as submitted
+                                 (Additional_file_1-7; see the mapping below)
 ```
+
+### Mapping to the manuscript's Supplementary Information
+
+The journal naming (npj Aging / Nature Portfolio) and the file names in this
+repository differ. The seven files are one-to-one:
+
+| File in this repository | Item in the manuscript |
+|---|---|
+| `additional_files/Additional_file_1_cohort_survey.csv` | Supplementary Table S1 |
+| `additional_files/Additional_file_2_band_performance.csv` | Supplementary Table S2 |
+| `additional_files/Additional_file_3_loso_projection.csv` | Supplementary Table S3 |
+| `additional_files/Additional_file_4_interclock_concordance.csv` | Supplementary Table S4 |
+| `additional_files/Additional_file_5_deviation_per_sample.csv` | Supplementary Table S5 |
+| `additional_files/Additional_file_6_Figure_S1.pdf` | Supplementary Figure S1 |
+| `additional_files/Additional_file_7_sample_accessions.csv` | Supplementary Table S6 |
+
+---
+
+## Figure files
+
+The manuscript has five main figures plus one supplementary figure. Each is
+written twice: PNG for review and PDF for production. Both are produced by the
+same `savefig` call, so the two versions are identical apart from the format.
+
+| Manuscript | Script | Output files |
+|---|---|---|
+| Figure 1 | `m1_figures_english.py` | `en_fig1_age_stratified.{png,pdf}` |
+| Figure 2 | `m1_multiclock_figures.py` | `fig2_multiclock.{png,pdf}` |
+| Figure 3 | `m1_figures_english.py` | `en_fig2_bias_and_gate.{png,pdf}` |
+| Figure 4 | `m1_figures_english.py` | `en_fig3_rage_distribution.{png,pdf}` |
+| Figure 5 | `m1_figures_english.py` | `en_fig4_deviation.{png,pdf}` |
+| Figure S1 | `m1_multiclock_figures.py` | `figS1_concordance.{png,pdf}` |
+
+`pdf.fonttype` and `ps.fonttype` are set to 42 (TrueType) and the font stack is
+Arial → Helvetica → Liberation Sans → DejaVu Sans, because Nature Portfolio does
+not accept Type 3 fonts and asks for a standard sans-serif face. No other
+setting affects the artwork.
+
+Target sizes (Nature Portfolio): 89 mm single column, 183 mm double column,
+170 mm maximum height, type 5–7 pt. All five figures are placed at 147 mm in the
+manuscript, inside both width limits.
+
+Note on reproducing the figures: figures 1, 3 and 4 read
+`results/m1_metaphlan/age_stratified_clock.csv` and
+`clock_transportability.csv`, and figure 5 reads `deviation_scores.csv` plus the
+per-study abundance tables under `data/metaphlan/`. These intermediates are
+excluded by `.gitignore` and are not part of the archived release, so running
+the figure scripts requires the analysis steps above to be run first.
 
 ---
 
@@ -147,10 +197,11 @@ additional_files/                the seven supplementary files as submitted
 If you use this code, please cite the manuscript and the archived release:
 
 ```
-<Authors>. Measurement validity of gut microbiome ageing clocks in adult
-chronic liver disease: early-life-driven accuracy, cross-cohort projection
-bias, and a pre-projection calibration gate. Microbiome (submitted).
-Code: https://doi.org/10.5281/zenodo.<XXXXXXX>
+Zhang J, Liang M, Cheng C, Huang X, Zhao Z, Chen X, Wang J. Measurement
+validity of gut microbiome ageing clocks in adult chronic liver disease:
+early-life-driven accuracy, cross-cohort projection bias, and a
+pre-projection calibration gate. npj Aging (submitted).
+Code: https://doi.org/10.5281/zenodo.24136707
 ```
 
 ## License

@@ -18,7 +18,11 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results/m1_multiclock")
-plt.rcParams["font.sans-serif"] = ["PingFang SC", "Hiragino Sans GB", "Arial Unicode MS"]
+plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "Liberation Sans",
+                                   "PingFang SC", "DejaVu Sans"]
+# Nature Portfolio requires embedded TrueType (Type 42) fonts, not Type 3.
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["font.size"] = 8
 plt.rcParams["axes.linewidth"] = 0.7
@@ -36,7 +40,7 @@ loso = pd.read_csv(os.path.join(RES, "loso_projection.csv"))
 summ = pd.read_csv(os.path.join(RES, "summary.csv")).set_index("impl")
 conc = pd.read_csv(os.path.join(RES, "interclock_concordance.csv"))
 
-# 170 mm 宽 × 132 mm 高（BMC 满页宽）
+# 170 mm 宽 × 132 mm 高（在 Nature Portfolio 的 180 mm 双栏宽度以内）
 fig, axes = plt.subplots(2, 2, figsize=(6.69, 5.20), dpi=300)
 (axA, axB), (axC, axD) = axes
 
