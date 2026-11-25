@@ -99,8 +99,8 @@ exported <- sub("\\.tsv\\.gz$", "", list.files(PER_DIR, pattern = "\\.tsv\\.gz$"
 if (length(exported) == 0) stop("没有成功导出任何研究")
 sm2 <- sm[sm$study %in% exported, , drop = FALSE]
 
-keep_cols <- intersect(c("sampleID", "study", "study_condition", "disease", "age",
-                         "gender", "sex", "country", "BMI", "sequencing_platform",
+keep_cols <- intersect(c("sampleID", "study", "study_condition", "disease", "disease_stage",
+                         "age", "gender", "sex", "country", "BMI", "sequencing_platform",
                          "number_reads", "days_from_first_collection"),
                        names(sm2))
 sm2 <- sm2[, keep_cols, drop = FALSE]

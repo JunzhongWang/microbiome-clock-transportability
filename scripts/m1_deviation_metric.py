@@ -120,6 +120,17 @@ for st in sorted(liver_studies):
     case = sub["study_condition"].astype(str).str.lower().str.contains(
         "cirrhos|nafld|nash|hepat|fibros|steato|hcc|liver")
     ctrl = sub["study_condition"].astype(str).str.lower().str.contains("healthy|control")
+    if st == "LoombaR_2017":
+        # cMD 把 fibrosis stage 0 编码成 study_condition="control"，但该队列
+        # 86 例全部是活检证实的 NAFLD（原文无健康对照）。按原文口径改为
+        # 队列内纤维化分层比较：进展性纤维化 (stage III-IV) vs 轻中度 (stage 0-II)。
+        # disease_stage 在 cMD 3.14 里可能是数值 (0/1/2/3/4) 或罗马数字，两者都接受。
+        _stage = (sub["disease_stage"].astype(str)
+                  .str.replace(r"\.0$", "", regex=True).str.strip().str.upper()
+                  .map({"0": 0, "I": 1, "1": 1, "II": 2, "2": 2,
+                        "III": 3, "3": 3, "IV": 4, "4": 4}))
+        case = _stage.isin([3, 4])
+        ctrl = _stage.isin([0, 1, 2])
     d_case, d_ctrl = D[case.values], D[ctrl.values]
     if len(d_case) < 10 or len(d_ctrl) < 10:
         continue

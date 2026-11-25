@@ -68,6 +68,15 @@ for path in sorted(glob.glob(os.path.join(PER_STUDY, "*.tsv.gz"))):
     is_case = md["study_condition"].astype(str).str.lower().isin(
         ["case", "cirrhosis", "nafld", "nash", "ibd", "cancer", "adenoma"]
     )
+    if study == "LoombaR_2017":
+        # cMD 把 fibrosis stage 0 编码成 study_condition="control"，该队列 86 例
+        # 全部是活检证实的 NAFLD（原文无健康对照）。n_case/n_control 按原文口径
+        # 记为纤维化分层：进展性 (III-IV)=14，轻中度 (0-II)=72，与 Table 4 一致。
+        _st = (md["disease_stage"].astype(str)
+               .str.replace(r"\.0$", "", regex=True).str.strip().str.upper()
+               .map({"0": 0, "I": 1, "1": 1, "II": 2, "2": 2,
+                     "III": 3, "3": 3, "IV": 4, "4": 4}))
+        is_case = _st.isin([3, 4])
     n_case = int(is_case.sum())
     n_ctrl = int((~is_case).sum())
 

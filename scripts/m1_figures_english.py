@@ -207,10 +207,16 @@ for _, rr in res.iterrows():
     sub = per_sample[per_sample.study == rr.study]
     c = sub[sub.is_case]["D"]
     t = sub[~sub.is_case]["D"]
+    # 组名随队列而定：LoombaR_2017 是队列内纤维化分层（III-IV vs 0-II），
+    # 其余队列是病例 vs 对照
+    gname, tname = {
+        "QinN_2014": ("cirrhosis cases", "healthy controls"),
+        "LoombaR_2017": ("advanced fibrosis (stage III-IV)", "fibrosis stage 0-II"),
+    }.get(rr.study, ("cases", "controls"))
     ax.hist(t, bins=30, histtype="step", lw=1.6, color="#1D9E75", alpha=0.85,
-            label=f"{rr.study} controls (n={len(t)})")
+            label=f"{rr.study} {tname} (n={len(t)})")
     ax.hist(c, bins=30, histtype="step", lw=1.6, color="#A32D2D", alpha=0.85, ls="--",
-            label=f"{rr.study} cases (n={len(c)})")
+            label=f"{rr.study} {gname} (n={len(c)})")
 ax.set_xlabel("Distance from the healthy-manifold centre, D", fontsize=10)
 ax.set_ylabel("No. of samples", fontsize=10)
 ax.set_title("Deviation of the gut microbiome from the healthy centre", fontsize=11)
@@ -225,7 +231,7 @@ ax.set_yticks(np.arange(len(plot_df)))
 ax.set_yticklabels([f"{s}\n{n_case}/{n_ctrl}" for s, n_case, n_ctrl
                     in zip(plot_df.study, plot_df.n_case, plot_df.n_ctrl)], fontsize=8)
 ax.axvline(0, color="#444", lw=0.8)
-ax.set_xlabel("Cohen's d (cases − controls, deviation D)", fontsize=10)
+ax.set_xlabel("Cohen's d (disease/advanced group − comparator, deviation D)", fontsize=10)
 ax.set_title("Effect size (red = p < 0.05)", fontsize=11)
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="x", color="#f0f0f0", lw=0.6)
