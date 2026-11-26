@@ -1,5 +1,5 @@
 {
-  "title": "Gut microbiome ageing clocks fail a measurement-validity audit in liver disease — analysis code",
+  "title": "Gut microbiome aging clocks fail measurement-validity checks in liver disease — analysis code",
   "creators": [
     {
       "name": "Zhang, Jing"
@@ -27,7 +27,7 @@
   "license": "MIT",
   "keywords": [
     "microbiome",
-    "ageing clock",
+    "aging clock",
     "chronic liver disease",
     "metagenomics",
     "measurement validity"

@@ -27,7 +27,7 @@
     ],
     "keywords": [
       "microbiome",
-      "ageing clock",
+      "aging clock",
       "chronic liver disease"
     ],
     "license": {
@@ -39,7 +39,7 @@
     },
     "publication_date": "2026-11-11",
     "access_right": "open",
-    "title": "Gut microbiome ageing clocks fail a measurement-validity audit in liver disease — analysis code",
-    "description": "<p>Analysis code for the manuscript \"Gut microbiome ageing clocks fail a measurement-validity audit in liver disease\" (submitted to npj Aging, 2026).</p><p>Python/R/shell code for the re-analysis of 14,898 public gut metagenomes from 74 studies: age-stratified clock evaluation, six-implementation validation, leave-one-study-out projection with a calibration gate, and healthy-manifold deviation analysis.</p>"
+    "title": "Gut microbiome aging clocks fail measurement-validity checks in liver disease — analysis code",
+    "description": "<p>Analysis code for the manuscript \"Gut microbiome aging clocks fail measurement-validity checks in liver disease\" (submitted to npj Aging, 2026).</p><p>Python/R/shell code for the re-analysis of 14,898 public gut metagenomes from 74 studies: age-stratified clock evaluation, six-implementation validation, leave-one-study-out projection with a calibration gate, and healthy-manifold deviation analysis.</p>"
   }
 }

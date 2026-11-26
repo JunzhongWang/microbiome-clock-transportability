@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the manuscript and the archived release."
 title: "microbiome-clock-transportability"
 abstract: >-
-  Analysis code for a measurement-validity study of gut microbiome ageing clocks
+  Analysis code for a measurement-validity study of gut microbiome aging clocks
   in adult chronic liver disease, based on 14,898 public stool metagenomes
   (74 studies, curatedMetagenomicData 3.14).
 version: "1.0.0"

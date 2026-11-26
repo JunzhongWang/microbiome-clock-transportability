@@ -1,9 +1,9 @@
 # microbiome-clock-transportability
 
-Analysis code for the manuscript *"Gut microbiome ageing clocks fail a measurement-validity audit in liver disease"*
+Analysis code for the manuscript *"Gut microbiome aging clocks fail measurement-validity checks in liver disease"*
 (submitted to **npj Aging**).
 
-The study asks whether published gut-microbiome "ageing clocks" (microbiome
+The study asks whether published gut-microbiome "aging clocks" (microbiome
 biological age gap, mBAG) can be used as outcome measures in adult chronic liver
 disease. It is a re-analysis of public data plus six re-implementations of the
 clock, and it reports four results: (i) the published performance is reproducible
@@ -89,9 +89,22 @@ except the bootstrap CIs, which use 400 resamples with the same seed.
 | 2 | `python scripts/m1_age_stratified_clock.py` | `age_stratified_clock.csv`, `clock_transportability.csv` | Figure 1, Table 1–2 |
 | 3 | `python scripts/m1_multiclock_run.py EN,GBM` then `RF cv`, `RF loso`, `DNN`, `SVR`, `RFg` | `results/m1_multiclock/part_*.csv` | Figure 2, Supplementary Tables S2–S4 |
 | 4 | `python scripts/m1_multiclock_merge.py` | `band_performance.csv`, `loso_projection.csv`, `summary.csv`, `interclock_concordance.csv` | Tables 2–3, Figure 3 |
-| 5 | `python scripts/m1_deviation_metric.py` | `deviation_per_sample.csv`, `deviation_scores.csv` | Figure 5, Table 4, Supplementary Table S5 |
-| 6 | `python scripts/m1_export_additional_files.py` | `results/additional_files/` | Supplementary Tables S1–S6 and Figure S1 |
-| 7 | `python scripts/m1_figures_english.py`, `m1_multiclock_figures.py` | `en_fig1–4.png/pdf`, `fig2_multiclock.*`, `figS1_concordance.pdf` | Figures 1–5, Figure S1 |
+| 5 | `python scripts/m1_gate_power.py` | `gate_power.csv`, `gate_power_n_required.csv` | Results "A pre-projection calibration gate", Figure S2 |
+| 6 | `python scripts/m1_deviation_metric.py` | `deviation_per_sample.csv`, `deviation_scores.csv` | Figure 5, Table 4, Supplementary Data 1 |
+| 7 | `python scripts/w6_pca_exclude_liver.py` | `w6_pca_exclude.csv` | Results "Healthy-manifold deviation metric" (d = 0.64 vs 0.57; 0.55 vs 0.59) |
+| 8 | `python scripts/w7_gate_operating_characteristics.py` | `gate_operating_characteristics.csv` | Supplementary Table S5 |
+| 9 | `python scripts/m1_export_additional_files.py` | `results/additional_files/` | Supplementary Tables S1–S4, Supplementary Data 1–2, Figure S1 |
+| 10 | `python scripts/m1_figures_english.py`, `m1_multiclock_figures.py`, `m1_gate_power_fig.py` | `en_fig1–4.png/pdf`, `fig2_multiclock.*`, `figS1_concordance.pdf`, `gate_power.pdf` | Figures 1–5, Figures S1–S2 |
+
+One further check is archived but not tabulated in the paper:
+`w5_infold_feature_filter.py` repeats the LOSO projection with the
+prevalence/variance filter re-estimated inside each training fold. The paper
+states that both filters were applied before cross-validation, as in the
+original report; this script is the paired comparison behind that statement
+(same 44 studies, Ridge, out-of-fold vs in-fold filtering, Wilcoxon signed-rank
+test on the per-study bias). Run it with
+`nice -n 15 python3 scripts/w5_infold_feature_filter.py`; it writes
+`w5_infold_filter.csv` and `w5_infold_summary.csv`.
 
 Step 3 is the only expensive one: about 40–60 min per implementation on 8 cores
 (Random Forest dominates). The runner accepts one implementation at a time so the
@@ -111,11 +124,18 @@ scripts/
   m1_multiclock_validation.py    library: loaders, six implementations, metrics
   m1_multiclock_run.py           batched runner (one implementation per call)
   m1_multiclock_merge.py         merge parts, bootstrap CIs, summary tables
+  m1_gate_power.py               power of the calibration gate vs r_proj (Fig. S2)
   m1_deviation_metric.py         healthy-manifold deviation D
-  m1_export_additional_files.py  Supplementary Tables S1-S6 and Figure S1
+  w5_infold_feature_filter.py    sensitivity: filter re-estimated inside each fold
+  w6_pca_exclude_liver.py        sensitivity: manifold refitted without the two
+                                 liver cohorts
+  w7_gate_operating_characteristics.py
+                                 bias among projections that pass the gate
+  m1_export_additional_files.py  supplementary tables and per-sample data
                                  (files are named Additional_file_1-7)
   m1_figures_english.py          Figures 1-4 (English labels)
   m1_multiclock_figures.py       Figure 2 panels, Figure S1
+  m1_gate_power_fig.py           Figure S2
 additional_files/                the seven supplementary files as submitted
                                  (Additional_file_1-7; see the mapping below)
 ```
@@ -123,7 +143,10 @@ additional_files/                the seven supplementary files as submitted
 ### Mapping to the manuscript's Supplementary Information
 
 The journal naming (npj Aging / Nature Portfolio) and the file names in this
-repository differ. The seven files are one-to-one:
+repository differ. The seven files map onto the supplementary items as follows.
+Supplementary Table S5 is the only table without a file of its own: it is a
+summary of `Additional_file_3_loso_projection.csv` produced by
+`w7_gate_operating_characteristics.py`.
 
 | File in this repository | Item in the manuscript |
 |---|---|
@@ -131,15 +154,16 @@ repository differ. The seven files are one-to-one:
 | `additional_files/Additional_file_2_band_performance.csv` | Supplementary Table S2 |
 | `additional_files/Additional_file_3_loso_projection.csv` | Supplementary Table S3 |
 | `additional_files/Additional_file_4_interclock_concordance.csv` | Supplementary Table S4 |
-| `additional_files/Additional_file_5_deviation_per_sample.csv` | Supplementary Table S5 |
+| — (derived from Additional_file_3) | Supplementary Table S5 |
+| `additional_files/Additional_file_5_deviation_per_sample.csv` | Supplementary Data 1 |
 | `additional_files/Additional_file_6_Figure_S1.pdf` | Supplementary Figure S1 |
-| `additional_files/Additional_file_7_sample_accessions.csv` | Supplementary Table S6 |
+| `additional_files/Additional_file_7_sample_accessions.csv` | Supplementary Data 2 |
 
 ---
 
 ## Figure files
 
-The manuscript has five main figures plus one supplementary figure. Each is
+The manuscript has five main figures plus two supplementary figures. Each is
 written twice: PNG for review and PDF for production. Both are produced by the
 same `savefig` call, so the two versions are identical apart from the format.
 
@@ -151,6 +175,7 @@ same `savefig` call, so the two versions are identical apart from the format.
 | Figure 4 | `m1_figures_english.py` | `en_fig3_rage_distribution.{png,pdf}` |
 | Figure 5 | `m1_figures_english.py` | `en_fig4_deviation.{png,pdf}` |
 | Figure S1 | `m1_multiclock_figures.py` | `figS1_concordance.{png,pdf}` |
+| Figure S2 | `m1_gate_power_fig.py` | `gate_power.{png,pdf}` |
 
 `pdf.fonttype` and `ps.fonttype` are set to 42 (TrueType) and the font stack is
 Arial → Helvetica → Liberation Sans → DejaVu Sans, because Nature Portfolio does
@@ -172,7 +197,7 @@ the figure scripts requires the analysis steps above to be run first.
 
 ## Definitions used throughout
 
-* **Age bands** — all 0–107, children <18, young 18–40, middle-aged 40–70,
+* **Age bands** — all 0–107, children <18, young 18–39, middle-aged 40–70,
   older ≥60, adults ≥18.
 * **Random CV** — 5-fold, stratified on age quintiles, comparable to the
   published protocol.
@@ -196,7 +221,7 @@ If you use this code, please cite the manuscript and the archived release:
 
 ```
 Zhang J, Liang M, Cheng C, Huang X, Zhao Z, Chen X, Wang J. Gut microbiome
-ageing clocks fail a measurement-validity audit in liver disease. npj Aging
+aging clocks fail measurement-validity checks in liver disease. npj Aging
 (submitted).
 Code: https://doi.org/10.5281/zenodo.24136707
 ```
