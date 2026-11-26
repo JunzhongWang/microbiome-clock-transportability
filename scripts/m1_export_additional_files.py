@@ -16,7 +16,7 @@
   sampleMetadata 里，实际贡献 0 个样本，故不进入任何统计。
 * 年龄/健康定义、病例计数一律在去重后面板上重算，保证列和可核对：
   n_samples_analysed 合计 14,898；n_with_exact_age 合计 10,578；
-  loose healthy+age = 7,657；strict healthy+age = 7,534。
+  broad healthy+age = 7,657；strict healthy+age = 7,534。
 
 输出（results/additional_files/）
   Additional_file_1_cohort_survey.csv        74 研究普查 + PMID + accession
@@ -60,7 +60,7 @@ FAMILY_MAP = {
     "神经网络": "Neural network",
     "核方法": "Kernel method",
 }
-MODE_MAP = {"A_loose": "loose", "B_strict": "strict"}
+MODE_MAP = {"A_loose": "broad", "B_strict": "strict"}
 
 
 def _first_accession(x: str) -> str:
@@ -261,7 +261,7 @@ AF1 Additional_file_1_cohort_survey.csv   (74 rows, one per study)
   accession_example         one representative accession (see AF7 for all)
 
 AF2 Additional_file_2_band_performance.csv   (126 rows)
-  healthy_definition  loose (study_condition contains healthy/control) or strict (disease == healthy)
+  healthy_definition  broad (study_condition contains healthy/control) or strict (disease == healthy)
   impl                EN, RF, GBM, DNN, SVR, RFg
   cv_scheme           random 5-fold, study-grouped 5-fold, or transfer (out-of-band)
   band                age band; "A -> B" denotes a transfer experiment
