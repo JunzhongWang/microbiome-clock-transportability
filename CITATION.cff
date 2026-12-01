@@ -5,13 +5,13 @@ abstract: >-
   Analysis code for a measurement-validity study of gut microbiome aging clocks
   in adult chronic liver disease, based on 14,898 public stool metagenomes
   (74 studies, curatedMetagenomicData 3.14).
-version: "1.0.0"
-date-released: "2026-11-10"
+version: "1.1.0"
+date-released: "2026-11-26"
 license: MIT
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24136707"
-    description: "Archived release v1.0.0 on Zenodo (concept DOI 10.5281/zenodo.24136706)"
+    value: "10.5281/zenodo.24549542"
+    description: "Archived release v1.1.0 on Zenodo (concept DOI 10.5281/zenodo.24136706)"
 references:
   - type: generic
     title: "curatedMetagenomicData"

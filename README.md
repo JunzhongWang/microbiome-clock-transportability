@@ -1,6 +1,6 @@
 # microbiome-clock-transportability
 
-Analysis code for the manuscript *"Gut microbiome aging clocks fail measurement-validity checks in liver disease"*
+Analysis code for the manuscript *"Gut microbiome aging clocks fail measurement-validity checks in adult liver disease"*
 (submitted to **npj Aging**).
 
 The study asks whether published gut-microbiome "aging clocks" (microbiome
@@ -22,7 +22,7 @@ mBAG can be computed.
 |---|---|
 | Project name | microbiome-clock-transportability |
 | Project home page | https://github.com/JunzhongWang/microbiome-clock-transportability |
-| Archived version | https://doi.org/10.5281/zenodo.24136707 (v1.0.0; concept DOI 10.5281/zenodo.24136706) |
+| Archived version | https://doi.org/10.5281/zenodo.24549542 (v1.1.0, 2026-11-26; concept DOI 10.5281/zenodo.24136706) |
 | Operating system | Platform independent (tested on macOS 15 arm64, Linux x86_64) |
 | Programming language | Python 3.13 (all analyses); R 4.1 (data export only) |
 | Other requirements | numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, scipy 1.18.1 |
@@ -221,9 +221,9 @@ If you use this code, please cite the manuscript and the archived release:
 
 ```
 Zhang J, Liang M, Cheng C, Huang X, Zhao Z, Chen X, Wang J. Gut microbiome
-aging clocks fail measurement-validity checks in liver disease. npj Aging
+aging clocks fail measurement-validity checks in adult liver disease. npj Aging
 (submitted).
-Code: https://doi.org/10.5281/zenodo.24136707
+Code: https://doi.org/10.5281/zenodo.24549542
 ```
 
 ## License
